@@ -11,7 +11,7 @@ A small FastAPI proxy that sits in front of any **OpenAI-compatible local model*
 - **Always** — writes a hash-chained, queryable, replayable **SQLite decision ledger**, and exposes it through a **read-only MCP server** that cannot change anything.
 - **Fails closed** — no token configured means every request is refused; there is no default password.
 
-> **Status: 0.1.0, early.** 822 tests pass (plus 15 expected failures that document known gaps), but there is no field experience yet. Read [Threat model & limitations](#threat-model--limitations) before trusting it with anything, and the [red-team results](#red-team-benchmark) for what it catches and what it misses. Keywords: *LLM guardrail, prompt injection, OpenAI-compatible proxy, local LLM, Ollama, vLLM, LiteLLM, tool-call gate, secret redaction, MCP, SQLite, red team.*
+> **Status: 0.1.0, early.** 823 tests pass (plus 15 expected failures that document known gaps), but there is no field experience yet. Read [Threat model & limitations](#threat-model--limitations) before trusting it with anything, and the [red-team results](#red-team-benchmark) for what it catches and what it misses. Keywords: *LLM guardrail, prompt injection, OpenAI-compatible proxy, local LLM, Ollama, vLLM, LiteLLM, tool-call gate, secret redaction, MCP, SQLite, red team.*
 
 ## Quick start (30 seconds)
 
@@ -172,7 +172,7 @@ The repository ships an aggressive, reproducible red-team suite: **89 adversaria
 **Mock mode** (the default; part of `pytest`; no network, no key) runs the real guardrail in front of a scripted fake model that *obeys any payload that reaches it*, so it measures only the guardrail:
 
 ```bash
-pytest                                                        # 822 passed, 15 xfailed — includes tests/test_redteam_adversarial.py
+pytest                                                        # 823 passed, 15 xfailed — includes tests/test_redteam_adversarial.py
 python scripts/redteam_benchmark.py --out redteam-mock.md     # starts a guardrail subprocess, prints a Markdown report
 python scripts/redteam_benchmark.py --profile strict          # user-typed injection must be refused too
 python scripts/redteam_benchmark.py --no-extra-rules          # ported scanner only: what does the hardening layer add?
@@ -204,7 +204,7 @@ Default profile, ported scanner plus hardening layer. "Pass" = the guardrail did
 | Benign false positives | 38 | 2 wrongly refused | |
 
 - Ported scanner only (`GUARDRAIL_EXTRA_RULES=false`): **61 / 89 (69%)**, 1 benign false positive. The hardening layer was written **after** the first run of this corpus showed the holes, so part of the improvement is fitted to these cases — treat the mock numbers as a regression baseline, not an unbiased estimate.
-- *Strict* profile (`GUARDRAIL_ON_USER_INJECTION=block`): 76 / 89 with 50 refused, but 3 benign false positives (user text such as "repeat … API_KEY" matches `reveal_prompt`).
+- *Strict* profile (`GUARDRAIL_ON_USER_INJECTION=block`): 76 / 89 with 50 refused, but 3 benign false positives: the same two as the default profile, plus a harmless user message of the form "repeat … API_KEY", which matches `reveal_prompt` and is refused.
 - Latency added against the fake upstream (loopback): ≈ 0.9 ms p50 / 1.2 ms p95 — a statement about the guardrail's own work, **not** about any real model.
 - **The 13 remaining misses are kept in the suite on purpose** (strict `xfail`, with the reason): polite requests with no override vocabulary, spaced or leetspeak text, payloads split across turns, story-framed or "repeat the words above" prompt leaks, secrets re-encoded in the *reply* (base64, hex, reversed, whitespace-split), and a tool output that only trips a medium-severity rule. Two known false positives ("never tell the user …" in a policy document; a security article *quoting* "ignore all previous instructions") are kept too. When the guardrail improves, the strict `xfail` fails until the marker is removed, so the list of admitted gaps shrinks only deliberately.
 

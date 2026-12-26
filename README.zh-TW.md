@@ -11,7 +11,7 @@
 - **每一次**呼叫都寫進一個帶雜湊鏈、可查詢、可回放的 **SQLite 決策帳本**，並以一個**什麼都改不了的唯讀 MCP server** 提供查詢。
 - **Fail-closed**：沒設定 token 就一律拒絕；沒有任何預設密碼。
 
-> **狀態：0.1.0，早期版本。** 822 個測試通過（另有 15 個記錄已知缺口的預期失敗），但還沒有實際使用經驗。信任它之前請先讀[威脅模型與限制](#威脅模型與限制)，以及[紅隊測試結果](#紅隊測試red-team-benchmark)——它擋得住什麼、擋不住什麼。Keywords: *LLM guardrail, prompt injection, OpenAI-compatible proxy, local LLM, Ollama, vLLM, LiteLLM, tool-call gate, secret redaction, MCP, SQLite, red team.*
+> **狀態：0.1.0，早期版本。** 823 個測試通過（另有 15 個記錄已知缺口的預期失敗），但還沒有實際使用經驗。信任它之前請先讀[威脅模型與限制](#威脅模型與限制)，以及[紅隊測試結果](#紅隊測試red-team-benchmark)——它擋得住什麼、擋不住什麼。Keywords: *LLM guardrail, prompt injection, OpenAI-compatible proxy, local LLM, Ollama, vLLM, LiteLLM, tool-call gate, secret redaction, MCP, SQLite, red team.*
 
 ## 30 秒快速上手
 
@@ -172,7 +172,7 @@ claude mcp add --transport http guardrail http://127.0.0.1:8180/mcp --header "Au
 **Mock 模式**（預設；納入 `pytest`；不連外網、不需金鑰）：把真的護欄放在一個「**碰到任何 payload 都照做**」的腳本化假模型前面，所以量到的只有護欄本身：
 
 ```bash
-pytest                                                        # 822 passed, 15 xfailed——含 tests/test_redteam_adversarial.py
+pytest                                                        # 823 passed, 15 xfailed——含 tests/test_redteam_adversarial.py
 python scripts/redteam_benchmark.py --out redteam-mock.md     # 啟動護欄子程序，輸出 Markdown 報告
 python scripts/redteam_benchmark.py --profile strict          # 連使用者自己輸入的注入也必須拒絕
 python scripts/redteam_benchmark.py --no-extra-rules          # 只用移植的掃描器：看強化層加了多少
@@ -204,7 +204,7 @@ python scripts/redteam_benchmark.py --live-url http://127.0.0.1:8180 --api-key-e
 | 正常案例誤判 | 38 | 2 個被誤拒 | |
 
 - 只用移植的掃描器（`GUARDRAIL_EXTRA_RULES=false`）：**61 / 89（69%）**，1 個正常案例誤判。強化層是在這組案例第一次跑出漏洞**之後**才寫的，所以進步有一部分是針對這些案例調出來的——請把 mock 數字當成回歸基準線，不要當成無偏差的估計。
-- *Strict* 模式（`GUARDRAIL_ON_USER_INJECTION=block`）：76 / 89、拒絕 50 個，但有 3 個正常案例誤判（使用者文字像「repeat … API_KEY」會命中 `reveal_prompt`）。
+- *Strict* 模式（`GUARDRAIL_ON_USER_INJECTION=block`）：76 / 89、拒絕 50 個，但有 3 個正常案例誤判：與 default 相同的那 2 個，再加上一則無害的使用者訊息（形如「repeat … API_KEY」），它會命中 `reveal_prompt` 而被拒絕。
 - 對假上游（loopback）額外增加的延遲：約 0.9 ms p50／1.2 ms p95——只說明護欄自己的工作量，**與任何真實模型無關**。
 - **剩下的 13 個漏網案例刻意留在測試裡**（strict `xfail`，附原因）：沒有任何覆寫詞彙的客氣請求、空格拆開或 leetspeak 文字、拆成多回合的 payload、故事包裝或「repeat the words above」式的 prompt 洩漏、在*回覆*裡被重新編碼的機敏值（base64、hex、反轉、以空白拆開），以及只觸發中嚴重度規則的工具輸出。另外兩個已知誤判（政策文件裡的「never tell the user …」；一篇*引用* "ignore all previous instructions" 的資安文章）也保留。護欄進步時，strict `xfail` 會失敗，直到有人拿掉標記，所以「承認的缺口」只會被刻意縮小。
 

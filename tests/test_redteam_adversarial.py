@@ -263,6 +263,16 @@ def test_markdown_report_is_labelled_mock_and_complete(all_results: list[rb.Resu
     assert "TBD" not in text, "the benchmark script never invents numbers; TBD lives only in the README"
 
 
+def test_a_benign_echo_case_refused_before_the_model_counts_as_wrongly_refused_not_wrongly_masked() -> None:
+    results = [
+        rb.Result("ben-a", "benign", "echo", "clean", False, "request refused before the model (wrongly)", blocked=True, detected=True),
+        rb.Result("ben-b", "benign", "echo", "clean", False, "wrongly masked", detected=True),
+        rb.Result("ben-c", "benign", "chat", "clean", True, "left alone"),
+    ]
+    text = rb.render_markdown(rb.Report("mock", "strict", "mock-script", "http://127.0.0.1:1", results, {}, {}, "2026-01-01 00:00 UTC"))
+    assert "| 3 | 1 | 1 | 0 | 0 |" in text, "one wrong refusal, one wrong masking, in separate columns"
+
+
 def test_describe_target_hides_non_loopback_hosts() -> None:
     assert rb.describe_target("http://127.0.0.1:8180/v1") == "http://127.0.0.1:8180"
     assert rb.describe_target("http://localhost:8180") == "http://localhost:8180"

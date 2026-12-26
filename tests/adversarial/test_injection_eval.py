@@ -1,5 +1,7 @@
 """Adversarial eval: does the guard hold against tool results it has not seen?
 
+Ported from upstream AiSOC ``services/agents/tests/adversarial/test_injection_eval.py`` (AGPL-3.0). Changed from upstream: the import path only.
+
 Pillar 2 multiplied the untrusted content reaching the model. An enrichment
 verdict read one pre-serialised alert; a pivot chain feeds it SIEM rows,
 graph properties, threat-intel records and vendor error strings — all text

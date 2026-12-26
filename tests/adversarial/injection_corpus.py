@@ -1,5 +1,7 @@
 """Adversarial prompt-injection corpus for tool results.
 
+Ported from upstream AiSOC ``services/agents/tests/adversarial/injection_corpus.py`` (AGPL-3.0). Changed from upstream: four IP addresses replaced with documentation-range addresses (RFC 5737).
+
 Pillar 2 multiplied the untrusted content reaching the model. An enrichment
 verdict read one pre-serialised alert; a pivot chain feeds the model SIEM
 rows, graph properties, threat-intel records and vendor error strings, and

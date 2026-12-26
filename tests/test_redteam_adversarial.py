@@ -500,3 +500,12 @@ def test_notice_names_the_inspiration_every_ported_file_and_both_licences() -> N
 def test_licence_files_are_present_and_unchanged_in_kind() -> None:
     assert "GNU AFFERO GENERAL PUBLIC LICENSE" in Path("LICENSE").read_text()[:200]
     assert "MIT License" in Path("LICENSE.MIT").read_text()
+
+
+def test_every_ported_file_names_its_upstream_source_in_its_header() -> None:
+    ported = re.findall(r"^\s{2}((?:src|tests)/\S+)\s{2,}(services/\S+)$", NOTICE, re.M)
+    assert len(ported) == 10
+    for here, upstream in ported:
+        head = "\n".join(Path(here).read_text(encoding="utf-8").splitlines()[:30])
+        assert "upstream" in head.lower() and "AiSOC" in head, f"{here} does not say where it came from"
+        assert Path(upstream).name in head or upstream in head or "services/agents" in head, f"{here}: upstream path not named"

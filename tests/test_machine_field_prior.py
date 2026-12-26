@@ -1,5 +1,7 @@
 """The field-class prior: a machine field that addresses its reader is anomalous.
 
+Ported from upstream AiSOC ``services/agents/tests/test_injection_machine_field_prior.py`` (AGPL-3.0). Changed from upstream: the import path only.
+
 Payloads here were written for this test, against the rule's stated shape.
 They pin behaviour; they are not a measurement of how well the prior
 generalises, which needs a held-out set written by someone who has not read

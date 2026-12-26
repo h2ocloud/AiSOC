@@ -11,7 +11,7 @@
 - **每一次**呼叫都寫進一個帶雜湊鏈、可查詢、可回放的 **SQLite 決策帳本**，並以一個**什麼都改不了的唯讀 MCP server** 提供查詢。
 - **Fail-closed**：沒設定 token 就一律拒絕；沒有任何預設密碼。
 
-> **狀態：0.1.0，早期版本。** 823 個測試通過（另有 15 個記錄已知缺口的預期失敗），但還沒有實際使用經驗。信任它之前請先讀[威脅模型與限制](#威脅模型與限制)，以及[紅隊測試結果](#紅隊測試red-team-benchmark)——它擋得住什麼、擋不住什麼。Keywords: *LLM guardrail, prompt injection, OpenAI-compatible proxy, local LLM, Ollama, vLLM, LiteLLM, tool-call gate, secret redaction, MCP, SQLite, red team.*
+> **狀態：0.1.0，早期版本。** 824 個測試通過（另有 15 個記錄已知缺口的預期失敗），但還沒有實際使用經驗。信任它之前請先讀[威脅模型與限制](#威脅模型與限制)，以及[紅隊測試結果](#紅隊測試red-team-benchmark)——它擋得住什麼、擋不住什麼。Keywords: *LLM guardrail, prompt injection, OpenAI-compatible proxy, local LLM, Ollama, vLLM, LiteLLM, tool-call gate, secret redaction, MCP, SQLite, red team.*
 
 ## 30 秒快速上手
 
@@ -172,7 +172,7 @@ claude mcp add --transport http guardrail http://127.0.0.1:8180/mcp --header "Au
 **Mock 模式**（預設；納入 `pytest`；不連外網、不需金鑰）：把真的護欄放在一個「**碰到任何 payload 都照做**」的腳本化假模型前面，所以量到的只有護欄本身：
 
 ```bash
-pytest                                                        # 823 passed, 15 xfailed——含 tests/test_redteam_adversarial.py
+pytest                                                        # 824 passed, 15 xfailed——含 tests/test_redteam_adversarial.py
 python scripts/redteam_benchmark.py --out redteam-mock.md     # 啟動護欄子程序，輸出 Markdown 報告
 python scripts/redteam_benchmark.py --profile strict          # 連使用者自己輸入的注入也必須拒絕
 python scripts/redteam_benchmark.py --no-extra-rules          # 只用移植的掃描器：看強化層加了多少
@@ -250,7 +250,7 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 
 **啟發並精煉自 [`beenuar/AiSOC`](https://github.com/beenuar/AiSOC)。** 這裡的護欄*架構*——每次請求一個 nonce 的 prompt-injection 圍欄、可回放的決策帳本、預設唯讀的 MCP 權限邊界——來自 AiSOC 的設計，感謝它的作者。這是一個**全新、獨立的 repo**（不是 GitHub fork，歷史從頭開始），讓公開歷史保持精簡乾淨。來源關係記錄在這裡與 [`NOTICE`](NOTICE)：
 
-- **從上游移植**（保留設計、規則表與測試；各檔檔頭列出修改處）：`services/agents/app/prompting/envelope.py`、`…/investigator/prompt_sanitizer.py`、`…/prompting/tool_results.py` → [`src/home_guardrail/prompting/`](src/home_guardrail/prompting)，以及它們的測試與對抗語料 → `tests/test_envelope.py`、`test_sanitizer.py`、`test_machine_field_prior.py`、`test_tool_results.py`、`tests/adversarial/`。約 1.8k 行原始碼。
+- **從上游移植**（保留設計、規則表與測試；各檔檔頭標明上游來源，修改處列在 [`NOTICE`](NOTICE)）：`services/agents/app/prompting/envelope.py`、`…/investigator/prompt_sanitizer.py`、`…/prompting/tool_results.py` → [`src/home_guardrail/prompting/`](src/home_guardrail/prompting)，以及它們的測試與對抗語料 → `tests/test_envelope.py`、`test_sanitizer.py`、`test_machine_field_prior.py`、`test_tool_results.py`、`tests/adversarial/`。約 1.8k 行原始碼。
 - **為本專案重寫**（不是複製）：代理本體、驗證、上游客戶端、工具閘門、機敏遮罩、SQLite 帳本與回放、**Python** 的唯讀 MCP server（上游的是 TypeScript）、強化層、設定、部署檔，以及紅隊測試套件。
 - **移除**：AiSOC 的其餘一切——告警管線、約 100 個企業 connector、偵測規則庫、playbook、主控台、SDK，以及 Kafka／Zookeeper／OpenSearch／ClickHouse／Neo4j／Qdrant／Redis／Postgres／Ollama／LiteLLM 整套。
 

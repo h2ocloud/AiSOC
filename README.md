@@ -11,7 +11,7 @@ A small FastAPI proxy that sits in front of any **OpenAI-compatible local model*
 - **Always** — writes a hash-chained, queryable, replayable **SQLite decision ledger**, and exposes it through a **read-only MCP server** that cannot change anything.
 - **Fails closed** — no token configured means every request is refused; there is no default password.
 
-> **Status: 0.1.0, early.** 823 tests pass (plus 15 expected failures that document known gaps), but there is no field experience yet. Read [Threat model & limitations](#threat-model--limitations) before trusting it with anything, and the [red-team results](#red-team-benchmark) for what it catches and what it misses. Keywords: *LLM guardrail, prompt injection, OpenAI-compatible proxy, local LLM, Ollama, vLLM, LiteLLM, tool-call gate, secret redaction, MCP, SQLite, red team.*
+> **Status: 0.1.0, early.** 824 tests pass (plus 15 expected failures that document known gaps), but there is no field experience yet. Read [Threat model & limitations](#threat-model--limitations) before trusting it with anything, and the [red-team results](#red-team-benchmark) for what it catches and what it misses. Keywords: *LLM guardrail, prompt injection, OpenAI-compatible proxy, local LLM, Ollama, vLLM, LiteLLM, tool-call gate, secret redaction, MCP, SQLite, red team.*
 
 ## Quick start (30 seconds)
 
@@ -172,7 +172,7 @@ The repository ships an aggressive, reproducible red-team suite: **89 adversaria
 **Mock mode** (the default; part of `pytest`; no network, no key) runs the real guardrail in front of a scripted fake model that *obeys any payload that reaches it*, so it measures only the guardrail:
 
 ```bash
-pytest                                                        # 823 passed, 15 xfailed — includes tests/test_redteam_adversarial.py
+pytest                                                        # 824 passed, 15 xfailed — includes tests/test_redteam_adversarial.py
 python scripts/redteam_benchmark.py --out redteam-mock.md     # starts a guardrail subprocess, prints a Markdown report
 python scripts/redteam_benchmark.py --profile strict          # user-typed injection must be refused too
 python scripts/redteam_benchmark.py --no-extra-rules          # ported scanner only: what does the hardening layer add?
@@ -250,7 +250,7 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 
 **Inspired by and refined from [`beenuar/AiSOC`](https://github.com/beenuar/AiSOC).** The guardrail *architecture* here — the per-request nonce prompt-injection fence, the replayable decision ledger and the read-only-by-default MCP permission boundary — comes from AiSOC's design; thank you to its authors. This is a **new, standalone repository** (not a GitHub fork, with a fresh history) so the public history stays small and clean. The lineage is recorded here and in [`NOTICE`](NOTICE):
 
-- **Ported from upstream** (design, rule table and tests kept; each file's header lists the modifications): `services/agents/app/prompting/envelope.py`, `…/investigator/prompt_sanitizer.py` and `…/prompting/tool_results.py` → [`src/home_guardrail/prompting/`](src/home_guardrail/prompting), and their tests and adversarial corpus → `tests/test_envelope.py`, `test_sanitizer.py`, `test_machine_field_prior.py`, `test_tool_results.py` and `tests/adversarial/`. About 1.8k lines of source.
+- **Ported from upstream** (design, rule table and tests kept; each file's header names its upstream source and `NOTICE` lists the modifications): `services/agents/app/prompting/envelope.py`, `…/investigator/prompt_sanitizer.py` and `…/prompting/tool_results.py` → [`src/home_guardrail/prompting/`](src/home_guardrail/prompting), and their tests and adversarial corpus → `tests/test_envelope.py`, `test_sanitizer.py`, `test_machine_field_prior.py`, `test_tool_results.py` and `tests/adversarial/`. About 1.8k lines of source.
 - **Rewritten for this project** (not copied): the proxy, auth, upstream client, tool gate, secret redaction, SQLite ledger and replay, the **Python** read-only MCP server (upstream's is TypeScript), the hardening layer, configuration, deployment files and the red-team suite.
 - **Removed**: everything else in AiSOC — the alert pipeline, ~100 enterprise connectors, the detection-rule library, playbooks, console, SDKs and the Kafka/Zookeeper/OpenSearch/ClickHouse/Neo4j/Qdrant/Redis/Postgres/Ollama/LiteLLM stack.
 

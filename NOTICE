@@ -28,8 +28,8 @@ Source of the ported material: AiSOC at commit 586ee13970 (main, 2026-12).
 2. What was ported from AiSOC, and what was written here
 --------------------------------------------------------
 
-PORTED (the design, rule tables and test cases are upstream's; each file's header states
-the modifications made):
+PORTED (the design, rule tables and test cases are upstream's; each file's header names its
+upstream source, and the modifications are listed below):
 
   This repository                                  Upstream path (beenuar/AiSOC)
   -----------------------------------------------  ---------------------------------------------------

@@ -1,4 +1,5 @@
-"""Tests for the prompt-injection sanitiser (ported from upstream AiSOC, AGPL-3.0; the agent-wiring tests were dropped).
+"""Tests for the prompt-injection sanitiser (ported from upstream AiSOC ``services/agents/tests/test_prompt_sanitizer.py``, AGPL-3.0;
+the agent-wiring tests were dropped).
 
 The sanitiser is a defence-in-depth layer that sits between attacker-influenced
 enrichment / alert data and the LLM prompt. The contract these tests defend:

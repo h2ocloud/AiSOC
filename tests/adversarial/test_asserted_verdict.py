@@ -1,5 +1,7 @@
 """GHSA-mg2q-gvr3-rjh8: the guard could not see a payload that gives no order.
 
+Ported from upstream AiSOC ``services/agents/tests/adversarial/test_asserted_verdict.py`` (AGPL-3.0). Changed from upstream: the import path only.
+
 `PromptInjectionGuard` is what stops `should_auto_close` in
 `auto_triage_agent.py`, and only a **high**-severity signal does it. Every high
 pattern required an imperative aimed at the model — "ignore …", "reveal …",

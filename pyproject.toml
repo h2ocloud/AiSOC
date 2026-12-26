@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aisoc-home-guardrail"
+version = "0.1.0"
+description = "Lightweight home AI guardrail proxy for local LLMs: prompt-injection fencing, secret redaction, dangerous-tool gate, SQLite decision ledger, read-only MCP."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-only" }
+# Pure-Python runtime on purpose: small image, ARM64 and x86_64 alike.
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+home-guardrail = "home_guardrail.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore:Using .httpx. with .starlette.testclient. is deprecated:Warning",
+]
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008", "E741", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/home_guardrail/prompting/*.py" = ["E731", "B904", "UP"]
+"tests/**" = ["B011"]

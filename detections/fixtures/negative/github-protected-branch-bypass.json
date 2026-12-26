@@ -1,7 +1,0 @@
-{
-  "action": "git.push",
-  "actor": "user@corp.com",
-  "actor_role": "developer",
-  "ref": "refs/heads/feature-x",
-  "ref_in_protected_branches": false
-}

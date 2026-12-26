@@ -1,4 +1,0 @@
-{
-  "cmdline": "prefix-service osqueryd stop-suffix",
-  "event_type": "http_request"
-}

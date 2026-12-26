@@ -1,5 +1,0 @@
-{
-  "argv": "prefix-/tmp/-suffix",
-  "exe": "head-/modprobe",
-  "syscall": "openat"
-}

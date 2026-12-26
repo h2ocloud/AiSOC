@@ -1,4 +1,0 @@
-{
-  "method_name": "head-SetIamPolicy",
-  "role_added": "roles/iam.serviceAccountTokenCreator"
-}

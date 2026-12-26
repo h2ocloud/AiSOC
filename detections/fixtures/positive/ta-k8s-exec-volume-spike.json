@@ -1,6 +1,0 @@
-{
-  "action": "create",
-  "baseline_principal_volume_z": 7.6,
-  "resource": "pods/exec",
-  "user": "contractor-7@example.com"
-}

@@ -1,6 +1,0 @@
-{
-  "operation": "Set-AntiPhishPolicy",
-  "parameters": {
-    "EnableSpoofIntelligence": "False"
-  }
-}

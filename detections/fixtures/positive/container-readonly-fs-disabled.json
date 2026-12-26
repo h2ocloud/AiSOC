@@ -1,5 +1,0 @@
-{
-  "environment": "prod",
-  "event_type": "container_create",
-  "readonly_root_fs": false
-}

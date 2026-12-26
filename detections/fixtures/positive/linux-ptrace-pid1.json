@@ -1,4 +1,0 @@
-{
-  "syscall": "ptrace",
-  "target_pid": 1
-}

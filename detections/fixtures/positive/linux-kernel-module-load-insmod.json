@@ -1,4 +1,0 @@
-{
-  "exe": "head-/insmod",
-  "syscall": "execve"
-}

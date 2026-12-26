@@ -1,6 +1,0 @@
-{
-  "event_type": "head-.consent_to_application",
-  "granted_scopes": [
-    "Mail.ReadWrite"
-  ]
-}

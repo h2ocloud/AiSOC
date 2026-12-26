@@ -1,5 +1,0 @@
-{
-  "exe": "__benign__",
-  "path": "/etc/passwd",
-  "syscall": "openat"
-}

@@ -1,5 +1,0 @@
-{
-  "command_line": "spctl --status",
-  "host": "mac-01",
-  "image_basename": "spctl"
-}

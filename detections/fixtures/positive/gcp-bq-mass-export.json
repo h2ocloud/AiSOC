@@ -1,5 +1,0 @@
-{
-  "events_per_minute": 105.0,
-  "job_type": "EXPORT",
-  "method_name": "jobservice.jobcompleted"
-}

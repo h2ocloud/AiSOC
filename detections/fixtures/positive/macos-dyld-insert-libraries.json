@@ -1,4 +1,0 @@
-{
-  "env_dyld_insert_libraries": "/tmp/-tail",
-  "event_type": "exec"
-}

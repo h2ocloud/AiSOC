@@ -1,5 +1,0 @@
-{
-  "exe": "__benign__",
-  "path": "/usr/liblibnss_",
-  "syscall": "execve"
-}

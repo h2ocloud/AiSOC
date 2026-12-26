@@ -1,6 +1,0 @@
-{
-  "current_state": "approve",
-  "event_type": "http_request",
-  "previous_state": "deny",
-  "seconds_between": -40.0
-}

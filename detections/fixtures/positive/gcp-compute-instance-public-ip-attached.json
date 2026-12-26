@@ -1,5 +1,0 @@
-{
-  "external_ip_attached": true,
-  "label_internal": true,
-  "method_name": "head-instances.insert"
-}

@@ -1,5 +1,0 @@
-{
-  "argv": "prefix-/var/lib-suffix",
-  "exe": "head-/shred",
-  "syscall": "execve"
-}

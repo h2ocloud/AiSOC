@@ -1,5 +1,0 @@
-{
-  "attribute": "disableApiStop",
-  "event_name": "ModifyInstanceAttribute",
-  "value": false
-}

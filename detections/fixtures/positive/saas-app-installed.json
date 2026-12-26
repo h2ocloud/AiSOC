@@ -1,8 +1,0 @@
-{
-  "actor": "user@corp.com",
-  "app": "thirdparty-importer",
-  "event_type": "marketplace.app.installed",
-  "scope_set": [
-    "drive.full"
-  ]
-}

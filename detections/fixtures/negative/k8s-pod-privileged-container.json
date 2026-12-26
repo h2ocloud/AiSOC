@@ -1,5 +1,0 @@
-{
-  "object_resource": "pods",
-  "privileged": true,
-  "verb": "get"
-}

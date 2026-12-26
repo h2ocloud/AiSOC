@@ -1,5 +1,0 @@
-{
-  "applies_to_everyone": true,
-  "event_type": "http_request",
-  "factor_required": false
-}

@@ -1,5 +1,0 @@
-{
-  "dst_port": 53,
-  "protocol": "UDP",
-  "src_host": "wks-001"
-}

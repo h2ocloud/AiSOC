@@ -1,4 +1,0 @@
-{
-  "cmdline": "funzip -tail",
-  "event_type": "http_request"
-}

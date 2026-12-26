@@ -1,4 +1,0 @@
-{
-  "path": "prefix-/etc/rsyslog.d/-suffix",
-  "syscall": "openat"
-}

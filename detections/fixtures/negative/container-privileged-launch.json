@@ -1,5 +1,0 @@
-{
-  "command_line": "docker run --rm alpine sh",
-  "host": "node-01",
-  "image_basename": "docker"
-}

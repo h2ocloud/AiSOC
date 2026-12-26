@@ -1,5 +1,0 @@
-{
-  "k8s_resource": "pods",
-  "k8s_subresource": "portforward",
-  "k8s_verb": "delete"
-}

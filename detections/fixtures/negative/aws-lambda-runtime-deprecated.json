@@ -1,4 +1,0 @@
-{
-  "event_name": "AttachUserPolicy",
-  "runtime": "nodejs10.x"
-}

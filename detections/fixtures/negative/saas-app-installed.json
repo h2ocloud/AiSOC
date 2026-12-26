@@ -1,8 +1,0 @@
-{
-  "actor": "user@corp.com",
-  "app": "calendar-helper",
-  "event_type": "marketplace.app.installed",
-  "scope_set": [
-    "calendar.read"
-  ]
-}

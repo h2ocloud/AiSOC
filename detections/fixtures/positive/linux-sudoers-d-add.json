@@ -1,5 +1,0 @@
-{
-  "exe": "__benign__",
-  "path": "prefix-/etc/sudoers.d/-suffix",
-  "syscall": "openat"
-}

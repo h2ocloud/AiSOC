@@ -1,6 +1,0 @@
-{
-  "operation": "New-ComplianceSearch",
-  "parameters": {
-    "ExchangeLocation": "All"
-  }
-}

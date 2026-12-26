@@ -1,5 +1,0 @@
-{
-  "actor_uid": 1000,
-  "path": "/etc/shadow",
-  "syscall": "openat"
-}

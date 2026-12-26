@@ -1,6 +1,0 @@
-{
-  "event_type": "workspace.token.authorize",
-  "param_scope": [
-    "https://www.googleapis.com/auth/gmail.readonly"
-  ]
-}

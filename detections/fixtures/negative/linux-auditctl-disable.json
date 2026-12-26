@@ -1,5 +1,0 @@
-{
-  "argv": "prefix--D-suffix",
-  "exe": "head-/auditctl",
-  "syscall": "openat"
-}

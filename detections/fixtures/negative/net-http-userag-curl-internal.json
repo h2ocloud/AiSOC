@@ -1,5 +1,0 @@
-{
-  "event_type": "session_validate",
-  "src_role": "workstation",
-  "user_agent": "curl/-tail"
-}

@@ -1,5 +1,0 @@
-{
-  "event_id": 1,
-  "process_command_line": "/deny everyone",
-  "process_name": "head-icacls.exe"
-}

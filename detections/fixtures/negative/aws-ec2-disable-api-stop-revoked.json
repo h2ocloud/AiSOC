@@ -1,5 +1,0 @@
-{
-  "attribute": "disableApiStop",
-  "event_name": "AttachUserPolicy",
-  "value": false
-}

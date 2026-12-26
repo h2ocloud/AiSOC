@@ -1,5 +1,0 @@
-{
-  "event_type": "tls_session",
-  "sni": "head-argotunnel.com",
-  "src_role": "workstation"
-}

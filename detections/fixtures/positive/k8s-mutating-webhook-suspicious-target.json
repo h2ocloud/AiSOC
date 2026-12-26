@@ -1,5 +1,0 @@
-{
-  "object_resource": "mutatingwebhookconfigurations",
-  "verb": "create",
-  "webhook_url_external": true
-}

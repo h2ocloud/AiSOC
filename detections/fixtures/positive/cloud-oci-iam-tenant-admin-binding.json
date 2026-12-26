@@ -1,5 +1,0 @@
-{
-  "compartment": "tenancy",
-  "event_name": "AddUserToGroup",
-  "group": "Administrators"
-}

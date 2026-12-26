@@ -1,6 +1,0 @@
-{
-  "actor_uid": 1000,
-  "owner_uid": 1000,
-  "path": "head-/.bashrc",
-  "syscall": "openat"
-}

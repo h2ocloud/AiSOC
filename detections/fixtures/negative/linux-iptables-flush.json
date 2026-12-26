@@ -1,5 +1,0 @@
-{
-  "argv": "prefix--F-suffix",
-  "exe": "head-/iptables",
-  "syscall": "openat"
-}

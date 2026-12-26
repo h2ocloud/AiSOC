@@ -1,5 +1,0 @@
-{
-  "operation_name": "head-roleAssignments/write",
-  "role": "Owner",
-  "scope_root": true
-}

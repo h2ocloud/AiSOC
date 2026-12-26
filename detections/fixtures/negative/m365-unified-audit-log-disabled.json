@@ -1,6 +1,0 @@
-{
-  "operation": "Set-AdminAuditLogConfig",
-  "parameters": {
-    "UnifiedAuditLogIngestionEnabled": "True"
-  }
-}

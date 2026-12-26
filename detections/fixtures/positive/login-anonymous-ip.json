@@ -1,5 +1,0 @@
-{
-  "event_type": "user.session.start",
-  "ip_anonymizer": true,
-  "user": "ceo@corp.com"
-}

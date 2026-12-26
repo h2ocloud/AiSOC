@@ -1,5 +1,0 @@
-{
-  "argv": "prefix--R-suffix",
-  "exe": "head-/aa-disable",
-  "syscall": "execve"
-}

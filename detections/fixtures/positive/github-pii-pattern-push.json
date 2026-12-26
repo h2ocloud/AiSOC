@@ -1,6 +1,0 @@
-{
-  "action": "git.push",
-  "actor": "user@corp.com",
-  "diff_text": "+ secret = \"AKIAIOSFODNN7EXAMPLE\"",
-  "ref": "refs/heads/main"
-}

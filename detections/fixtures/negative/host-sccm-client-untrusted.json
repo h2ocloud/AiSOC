@@ -1,5 +1,0 @@
-{
-  "agent": "sccm",
-  "event_type": "http_request",
-  "source_signed_by_known_publisher": false
-}

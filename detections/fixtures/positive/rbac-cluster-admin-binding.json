@@ -1,6 +1,0 @@
-{
-  "object_resource": "clusterrolebindings",
-  "role_ref": "cluster-admin",
-  "subject": "user@corp.com",
-  "verb": "create"
-}

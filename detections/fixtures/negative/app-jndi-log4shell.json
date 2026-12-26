@@ -1,4 +1,0 @@
-{
-  "any_header_value": "prefix-${jndi:ldap://-suffix",
-  "event_type": "not-http_request"
-}

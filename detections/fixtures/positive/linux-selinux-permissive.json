@@ -1,5 +1,0 @@
-{
-  "argv": "prefix-0-suffix",
-  "exe": "head-/setenforce",
-  "syscall": "execve"
-}

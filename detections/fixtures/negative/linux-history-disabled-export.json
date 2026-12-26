@@ -1,4 +1,0 @@
-{
-  "argv": "prefix-histfile=/dev/null-suffix",
-  "syscall": "openat"
-}

@@ -1,5 +1,0 @@
-{
-  "operation_name": "Update conditional access policy",
-  "policy_change": "exclusion-added",
-  "policy_name": "MFA-required"
-}

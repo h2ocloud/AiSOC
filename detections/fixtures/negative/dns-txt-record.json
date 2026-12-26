@@ -1,6 +1,0 @@
-{
-  "event_type": "http_request",
-  "qtype": "TXT",
-  "response_size_bytes": 350.0,
-  "src_role": "__benign__"
-}

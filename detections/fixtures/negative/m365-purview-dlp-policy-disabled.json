@@ -1,6 +1,0 @@
-{
-  "operation": "Set-DlpCompliancePolicy",
-  "parameters": {
-    "Enabled": "True"
-  }
-}

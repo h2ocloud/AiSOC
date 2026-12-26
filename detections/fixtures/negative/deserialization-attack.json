@@ -1,4 +1,0 @@
-{
-  "host": "app.corp.com",
-  "request_body": "{\"name\":\"alice\"}"
-}

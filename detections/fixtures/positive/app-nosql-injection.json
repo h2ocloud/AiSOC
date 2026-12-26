@@ -1,4 +1,0 @@
-{
-  "body": "prefix-$ne\":-suffix",
-  "event_type": "http_request"
-}

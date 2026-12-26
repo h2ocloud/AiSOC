@@ -1,4 +1,0 @@
-{
-  "app": "salesforce",
-  "event_type": "app.idp.lifecycle.activate"
-}

@@ -1,6 +1,0 @@
-{
-  "operation": "SharingPolicyChanged",
-  "parameters": {
-    "SharingCapability": "ExternalUserAndGuestSharing"
-  }
-}

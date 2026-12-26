@@ -1,4 +1,0 @@
-{
-  "event_type": "http_request",
-  "path": "head-/.ssh/authorized_keys"
-}

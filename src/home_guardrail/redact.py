@@ -21,6 +21,7 @@ Design notes
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -168,7 +169,23 @@ def _sub_secret_group(pattern: re.Pattern[str], text: str, kind: str, report: Re
 
 
 def redact_text(text: str) -> tuple[str, RedactionReport]:
-    """Return ``text`` with secrets and personal identifiers masked, plus a count report."""
+    """Return ``text`` with secrets and personal identifiers masked, plus a count report.
+
+    A secret padded with zero-width / bidi format characters ("sk-\u200bproj-...") no longer matches any pattern but
+    pastes back into a working key. If the text contains such characters, it is also read with them removed; when
+    that reveals a secret, the cleaned and masked text is returned (the invisible characters were the evasion, so
+    losing them is the point). Text with no secret behind the invisible characters is returned untouched.
+    """
+    if text and isinstance(text, str) and not text.isascii():
+        stripped = "".join(c for c in text if unicodedata.category(c) != "Cf")
+        if stripped != text:
+            masked, report = _redact_plain(stripped)
+            if report:
+                return masked, report
+    return _redact_plain(text)
+
+
+def _redact_plain(text: str) -> tuple[str, RedactionReport]:
     report = RedactionReport()
     if not text or not isinstance(text, str):
         return text, report

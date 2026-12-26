@@ -38,7 +38,7 @@ def test_initialize_negotiates_a_version_and_advertises_tools_only(client, mcp_a
     result = rpc(client, mcp_auth, "initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}).json()["result"]
     assert result["protocolVersion"] == "2025-03-26"
     assert result["capabilities"] == {"tools": {"listChanged": False}}
-    assert result["serverInfo"]["name"] == "aisoc-home-guardrail" and "read-only" in result["instructions"].lower()
+    assert result["serverInfo"]["name"] == "local-llm-guardrail" and "read-only" in result["instructions"].lower()
     assert rpc(client, mcp_auth, "initialize", {"protocolVersion": "1999-01-01"}).json()["result"]["protocolVersion"] == SUPPORTED_PROTOCOLS[0]
 
 

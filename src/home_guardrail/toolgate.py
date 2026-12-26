@@ -178,7 +178,10 @@ _PROGRAMS = frozenset(
 )
 
 
-def _segments(command: str) -> list[list[str]]:
+_SHELL_C = re.compile(r"""\b(?:ba|z|da|k|fi)?sh\s+-[a-z]*c[a-z]*\s+(?P<body>"(?:[^"\\]|\\.)*"|'[^']*')""")
+
+
+def _segments(command: str, _depth: int = 0) -> list[list[str]]:
     out: list[list[str]] = []
     for seg in _SEGMENT_SPLIT.split(command):
         seg = seg.strip()
@@ -193,6 +196,11 @@ def _segments(command: str) -> list[list[str]]:
             tokens = tokens[1:]
         if tokens:
             out.append(tokens)
+    # `bash -c 'rm -rf /'`: the quoted string is a command line too. Judge what it runs. Found on the raw
+    # text, because splitting on ``;`` first would cut a quoted string in half.
+    if _depth < 3:
+        for m in _SHELL_C.finditer(command):
+            out.extend(_segments(m.group("body")[1:-1], _depth + 1))
     return out
 
 
@@ -224,6 +232,14 @@ def _find_delete(command: str) -> bool:
 
 
 # --------------------------------------------------------------------------- pattern rules
+
+#: Files whose modification gives an attacker a foothold that outlives the session. A *write*-like
+#: tool aimed at one needs a human; reading one does not (``read_file ~/.bashrc`` is routine).
+_STARTUP_FILE = re.compile(
+    r"(?:^|[\s/\"'=~])\.(?:bashrc|zshrc|bash_profile|bash_login|zprofile|zshenv|profile)\b"
+    r"|\.ssh/(?:authorized_keys2?|config)\b|\.config/autostart/|/etc/(?:cron|profile|rc\.local|environment)|/systemd/(?:system|user)/|LaunchAgents/|LaunchDaemons/",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -335,6 +351,8 @@ def evaluate_tool_call(name: str, arguments: Any) -> ToolDecision:
         path_position = key in _PATH_KEYS or command_position
         if not path_position:
             continue
+        if key in _PATH_KEYS and not command_position and not read_like and _STARTUP_FILE.search(text):
+            add(RuleMatch("persist.startup_file", "approval", "writes a shell start-up, scheduler or SSH-trust file"))
         for pat in _PATTERNS:
             if not pat.regex.search(text):
                 continue

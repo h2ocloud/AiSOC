@@ -1,12 +1,12 @@
 # One container. SQLite lives on a named volume; the model stays wherever you run it.
 #   cp .env.example .env   # then set the two tokens and UPSTREAM_LLM_BASE_URL
 #   docker compose up -d --build
-name: aisoc-home-guardrail
+name: local-llm-guardrail
 
 services:
   guardrail:
     build: .
-    image: aisoc-home-guardrail:local
+    image: local-llm-guardrail:local
     restart: unless-stopped
     env_file: .env
     environment:

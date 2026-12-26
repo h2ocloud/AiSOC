@@ -1,6 +1,6 @@
-# AiSOC Home Guardrail: one small image, pure-Python dependencies, linux/amd64 and linux/arm64.
-#   docker build -t aisoc-home-guardrail .
-#   docker buildx build --platform linux/amd64,linux/arm64 -t aisoc-home-guardrail .
+# Local LLM Guardrail: one small image, pure-Python dependencies, linux/amd64 and linux/arm64.
+#   docker build -t local-llm-guardrail .
+#   docker buildx build --platform linux/amd64,linux/arm64 -t local-llm-guardrail .
 FROM python:3.12-slim AS build
 WORKDIR /src
 COPY pyproject.toml README.md LICENSE ./

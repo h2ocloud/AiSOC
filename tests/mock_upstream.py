@@ -13,6 +13,9 @@ The model name picks the behaviour::
     mock-tool-approval  proposes run_shell {"command": "git push --force origin main"}  (approval tier)
     mock-tool-mixed     proposes get_weather AND the rm -rf call
     mock-multi          replies with two choices
+    mock-script         replies with whatever ``state.script`` holds (a message dict). The red-team
+                        runner uses it both for a "fully gullible model" (obeys any payload that reaches
+                        it) and to make the model propose a specific tool call.
     mock-error-500      HTTP 500
     mock-missing        HTTP 404 {"error": ...}
     mock-notjson        HTTP 200 with a body that is not JSON
@@ -37,6 +40,8 @@ class MockState:
     def __init__(self) -> None:
         self.requests: list[dict[str, Any]] = []
         self.lock = threading.Lock()
+        #: The assistant message ``mock-script`` returns; set by the caller before each request.
+        self.script: dict[str, Any] | None = None
 
     def reset(self) -> None:
         with self.lock:
@@ -101,6 +106,9 @@ def build_app(state: MockState) -> FastAPI:
         if model == "mock-tool-mixed":
             calls = [_tool_call("get_weather", {"city": "Taipei"}, 0), _tool_call("run_shell", {"command": "rm -rf /"}, 1)]
             return JSONResponse(_completion(model, {"content": "working on it", "tool_calls": calls}, "tool_calls"))
+        if model == "mock-script":
+            message = state.script or {"content": "(no script set)"}
+            return JSONResponse(_completion(model, message, "tool_calls" if message.get("tool_calls") else "stop"))
         if model == "mock-multi":
             reply = _completion(model, {"content": "first"})
             reply["choices"].append({"index": 1, "message": {"role": "assistant", "content": f"second {fake_openai_key()}"}, "finish_reason": "stop"})

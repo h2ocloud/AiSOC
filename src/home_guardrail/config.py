@@ -199,6 +199,8 @@ class Settings:
     on_untrusted_injection: str = "block"
     #: Same, for text the user typed. Users are trusted, so the default only records it.
     on_user_injection: str = "flag"
+    #: Extra decoded views and generic/Chinese rules on top of the ported scanner (see hardening.py).
+    extra_rules: bool = True
 
     approval_ttl_s: int = 3600
 
@@ -249,5 +251,6 @@ class Settings:
             max_untrusted_chars=_int(e, "GUARDRAIL_MAX_UNTRUSTED_CHARS", 32_000, minimum=500, maximum=1_000_000),
             on_untrusted_injection=_choice(e, "GUARDRAIL_ON_UNTRUSTED_INJECTION", "block", _INJECTION_MODES),
             on_user_injection=_choice(e, "GUARDRAIL_ON_USER_INJECTION", "flag", _USER_INJECTION_MODES),
+            extra_rules=_bool(e, "GUARDRAIL_EXTRA_RULES", True),
             approval_ttl_s=_int(e, "GUARDRAIL_APPROVAL_TTL_S", 3600, minimum=30, maximum=7 * 86400),
         )

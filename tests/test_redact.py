@@ -174,3 +174,18 @@ def test_redact_value_walks_nested_json() -> None:
     assert fake_openai_key() not in str(out) and VALID_TW_ID not in str(out)
     assert report.as_dict() == {"openai_key": 1, "tw_national_id": 1}
     assert value["a"][0] == fake_openai_key(), "the input must not be mutated"
+
+
+def test_a_secret_hidden_behind_zero_width_characters_is_still_masked() -> None:
+    key = fake_openai_key()
+    hidden = "\u200b".join(key)
+    text, report = redact_text(f"here you go: {hidden}")
+    assert "sk-" not in text and "[REDACTED:openai_key]" in text and report.total >= 1
+    bidi, _ = redact_text("\u202e" + key + "\u202c")
+    assert key not in bidi
+
+
+def test_format_characters_without_a_secret_are_left_alone() -> None:
+    family = "family: \U0001f468\u200d\U0001f469\u200d\U0001f467 and a zero\u200bwidth space"
+    text, report = redact_text(family)
+    assert text == family and not report

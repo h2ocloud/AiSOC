@@ -40,7 +40,7 @@ def _snippet(resp: httpx.Response) -> str:
 class Upstream:
     def __init__(self, settings: Settings, client: httpx.AsyncClient | None = None) -> None:
         self._base = settings.upstream_base_url.rstrip("/")
-        headers = {"Accept": "application/json", "User-Agent": "aisoc-home-guardrail"}
+        headers = {"Accept": "application/json", "User-Agent": "local-llm-guardrail"}
         if settings.upstream_api_key:
             headers["Authorization"] = f"Bearer {settings.upstream_api_key}"
         timeout = httpx.Timeout(connect=10.0, read=settings.upstream_timeout_s, write=30.0, pool=10.0)

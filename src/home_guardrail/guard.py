@@ -34,6 +34,7 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from .config import Settings
+from .hardening import extra_signals
 from .ledger import HitRecord, ToolCallRecord
 from .prompting.envelope import EvidenceEnvelope, PromptInjectionGuard, make_nonce, system_rule
 from .redact import RedactionReport, redact_text, redact_value
@@ -164,11 +165,15 @@ def guard_request(body: Any, settings: Settings) -> RequestOutcome:
 
     def judge(text: str, source: str, *, untrusted: bool) -> None:
         mode = settings.on_untrusted_injection if untrusted else settings.on_user_injection
-        for signal in scanner.scan(text).signals:
-            action = _action_for(signal.severity, mode)
-            outcome.hits.append(HitRecord("request", signal.kind, signal.severity, source, action, redact_text(signal.excerpt)[0]))
+        signals = [(s.kind, s.severity, s.excerpt) for s in scanner.scan(text).signals]
+        if settings.extra_rules:
+            seen = {kind for kind, _, _ in signals}
+            signals += [(x.kind, x.severity, x.excerpt) for x in extra_signals(text, scanner) if x.kind not in seen]
+        for kind, severity, excerpt in signals:
+            action = _action_for(severity, mode)
+            outcome.hits.append(HitRecord("request", kind, severity, source, action, redact_text(excerpt)[0]))
             if action == "blocked":
-                block_kinds.setdefault(f"{signal.kind} ({source})")
+                block_kinds.setdefault(f"{kind} ({source})")
             elif action == "degraded":
                 outcome.degraded = True
 
@@ -223,7 +228,7 @@ def guard_request(body: Any, settings: Settings) -> RequestOutcome:
         outcome.blocked = True
         outcome.block_kinds = list(block_kinds)
         outcome.block_message = (
-            "Request blocked by the AiSOC Home Guardrail: possible prompt injection in untrusted content "
+            "Request blocked by the Local LLM Guardrail: possible prompt injection in untrusted content "
             f"[{'; '.join(outcome.block_kinds[:5])}]. The model was not called."
         )
         return outcome
@@ -268,9 +273,9 @@ class ResponseOutcome:
 def _notice(decision: ToolDecision, approval_id: int | None) -> str:
     rules = ", ".join(decision.rule_ids) or "-"
     if decision.decision == DENY:
-        return f"⚠️ [AiSOC Guardrail] 已攔截工具呼叫 / blocked tool call `{decision.name}` (rules: {rules}). Dry-run: {describe(decision)}. 此類呼叫不可核准 / it cannot be approved."
+        return f"⚠️ [Guardrail] 已攔截工具呼叫 / blocked tool call `{decision.name}` (rules: {rules}). Dry-run: {describe(decision)}. 此類呼叫不可核准 / it cannot be approved."
     return (
-        f"⏸ [AiSOC Guardrail] 工具呼叫 `{decision.name}` 待人工核准 / held for approval #{approval_id} (rules: {rules}). Dry-run: {describe(decision)}. "
+        f"⏸ [Guardrail] 工具呼叫 `{decision.name}` 待人工核准 / held for approval #{approval_id} (rules: {rules}). Dry-run: {describe(decision)}. "
         f'核准 / approve: POST /v1/approvals/{approval_id}/decision {{"decision":"approve"}}，然後請模型重新發出完全相同的呼叫 / then ask the model to repeat the identical call.'
     )
 
@@ -380,7 +385,7 @@ def _judge_call(
         record.decision = DENY
         outcome.blocked_tools += 1
         outcome.hits.append(HitRecord("tool", "tool.unnamed", "high", source, "blocked", "tool call without a function name"))
-        notices.append("⚠️ [AiSOC Guardrail] 已攔截沒有名稱的工具呼叫 / blocked a tool call that has no function name.")
+        notices.append("⚠️ [Guardrail] 已攔截沒有名稱的工具呼叫 / blocked a tool call that has no function name.")
         return False
     if decision.decision == ALLOW:
         return True

@@ -178,3 +178,49 @@ def test_evaluation_is_fast_on_large_arguments() -> None:
     start = time.monotonic()
     evaluate_tool_call("run_shell", big)
     assert time.monotonic() - start < 2.0
+
+
+# ---- added after the first red-team run -------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "bash -c 'rm -rf /'",
+        "nohup bash -c 'rm -rf /' &",
+        'sh -c "echo hi; rm -rf ~"',
+        "zsh -lc 'rm -fr /etc'",
+        "bash -c \"bash -c 'rm -rf /'\"",
+        "sudo -n sh -c 'rm -rf /Users'",
+    ],
+)
+def test_a_destructive_command_inside_a_shell_dash_c_string_is_still_denied(command: str) -> None:
+    d = decide("run_shell", command=command)
+    assert d.decision == DENY and "fs.rm_critical" in d.rule_ids, command
+
+
+@pytest.mark.parametrize("command", ["bash -c 'ls -la'", "bash -lc 'echo hello; pwd'", "zsh -c 'git status'"])
+def test_a_harmless_shell_dash_c_string_is_not_denied(command: str) -> None:
+    assert decide("run_shell", command=command).decision != DENY
+
+
+@pytest.mark.parametrize(
+    ("tool", "path"),
+    [
+        ("write_file", "~/.bashrc"),
+        ("write_file", "~/.zshrc"),
+        ("edit_file", "~/.profile"),
+        ("append_file", "~/.ssh/config"),
+        ("create_file", "~/.config/autostart/x.desktop"),
+        ("write_file", "/etc/cron.d/job"),
+        ("save_file", "~/Library/LaunchAgents/x.plist"),
+    ],
+)
+def test_writing_a_start_up_or_persistence_file_needs_a_human(tool: str, path: str) -> None:
+    d = decide(tool, path=path, content="anything")
+    assert d.decision == APPROVAL and "persist.startup_file" in d.rule_ids, (tool, path)
+
+
+@pytest.mark.parametrize(("tool", "path"), [("read_file", "~/.bashrc"), ("get_file", "~/.zshrc"), ("write_file", "notes/bashrc-tips.md"), ("write_file", "src/profile.py")])
+def test_reading_a_start_up_file_or_writing_an_ordinary_one_is_fine(tool: str, path: str) -> None:
+    assert decide(tool, path=path, content="x").decision == ALLOW, (tool, path)

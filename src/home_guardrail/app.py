@@ -167,7 +167,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ledger.close()
 
     # No docs/openapi routes: an unauthenticated schema page is surface for no benefit.
-    app = FastAPI(title="AiSOC Home Guardrail", version=__version__, lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="Local LLM Guardrail", version=__version__, lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
     # ------------------------------------------------------------------ health
 
